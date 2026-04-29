@@ -1,6 +1,6 @@
 <!-- public/index.html -->
 <!doctype html>
-<html lang="en">
+<html lang="uz">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -8,118 +8,174 @@
   <meta name="description" content="Oʻzbekiston va dunyodagi tezkor yangiliklar, tahlillar va dolzarb xabarlar."/>
   <link rel="icon" href="https://res.cloudinary.com/dh3heagct/image/upload/v1769446871/uploadsx/file.png" />
   <link rel="canonical" href="/"/>
-
+  
+  <!-- Google Fonts - Classic & Modern combination -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-
+  
   <style>
   :root{
-    color-scheme: dark;
-    --bg0:#050c0e;
-    --bg1:#071316;
-    --card: rgba(10, 23, 26, 0.72);
-    --card2: rgba(255,255,255,0.06);
-    --bd: rgba(255,255,255,0.10);
-    --bd2: rgba(255,255,255,0.14);
-    --txt: rgba(226,232,240,0.95);
-    --muted: rgba(226,232,240,0.70);
-    --muted2: rgba(226,232,240,0.55);
-    --teal:#18c2b6;
-    --gold:#d8b04a;
-    --shadow: 0 0 0 1px rgba(24,194,182,0.10), 0 24px 60px rgba(0,0,0,0.55);
+    --bg-primary: #faf9f6;
+    --bg-secondary: #f0eee9;
+    --bg-tertiary: #e8e4dc;
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --text-muted: #8c8c8c;
+    --accent-gold: #c9a962;
+    --accent-gold-light: #d4bc7a;
+    --border-light: rgba(0,0,0,0.08);
+    --border-medium: rgba(0,0,0,0.12);
+    --shadow-soft: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-medium: 0 4px 16px rgba(0,0,0,0.08);
   }
+  html{ scroll-behavior: smooth; }
   html, body{ height:100%; }
   body{
-    background:
-      radial-gradient(900px 500px at 12% 0%, rgba(24,194,182,0.14), transparent 60%),
-      radial-gradient(900px 500px at 100% 20%, rgba(216,176,74,0.10), transparent 60%),
-      radial-gradient(800px 500px at 40% 120%, rgba(14,165,164,0.09), transparent 55%),
-      linear-gradient(180deg, var(--bg1), var(--bg0));
-    color: var(--txt);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
-  .glass{
-    background: rgba(7,19,22,0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--bd);
+  h1, h2, h3, h4, h5, h6{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
-  .card{ background: var(--card); border: 1px solid var(--bd); box-shadow: var(--shadow); }
-  .card2{ background: var(--card2); border: 1px solid var(--bd); }
-  .chip{ background: rgba(255,255,255,0.06); border: 1px solid var(--bd); }
-  .btn{ background: rgba(255,255,255,0.06); border: 1px solid var(--bd2); transition: 160ms ease; }
-  .btn:hover{ background: rgba(255,255,255,0.10); transform: translateY(-1px); }
-  .btn:active{ transform: translateY(0); }
-  .btnp{ background: rgba(24,194,182,0.18); border: 1px solid rgba(24,194,182,0.35); }
-  .btnp:hover{ background: rgba(24,194,182,0.26); }
-  .btng{ background: rgba(216,176,74,0.14); border: 1px solid rgba(216,176,74,0.32); }
-  .btng:hover{ background: rgba(216,176,74,0.22); }
-  .muted{ color: var(--muted); }
-  .muted2{ color: var(--muted2); }
-  .line2{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .line3{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .nav-drawer{ background: rgba(7,19,22,0.92); border: 1px solid var(--bd); box-shadow: var(--shadow); }
-  @media (max-width: 640px){ a, button, input, select, textarea{ -webkit-tap-highlight-color: transparent; } }
-</style>
+  .classic-heading{ font-family: 'Playfair Display', Georgia, serif; font-weight: 800; }
+  .header-classic{
+    background: rgba(250, 249, 246, 0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--accent-gold);
+    box-shadow: var(--shadow-soft);
+  }
+  .header-top-bar{ background: var(--text-primary); color: white; font-size: 0.75rem; }
+  .card-classic{
+    background: white;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+  }
+  .card-classic:hover{ box-shadow: var(--shadow-medium); transform: translateY(-2px); }
+  .btn-gold{
+    background: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    color: white;
+    padding: 0.625rem 1.5rem;
+    border-radius: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+  }
+  .btn-gold:hover{ background: var(--accent-gold-light); transform: translateY(-1px); }
+  .nav-link{
+    color: var(--text-primary);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    position: relative;
+  }
+  .nav-link::after{
+    content: ''; position: absolute; bottom: 0; left: 50%;
+    width: 0; height: 2px; background: var(--accent-gold);
+    transition: all 0.3s ease; transform: translateX(-50%);
+  }
+  .nav-link:hover::after, .nav-link.active::after{ width: 80%; }
+  .nav-link:hover{ color: var(--accent-gold); }
+  .search-classic{
+    background: white; border: 1px solid var(--border-medium);
+    border-radius: 2px; padding: 0.5rem 1rem;
+  }
+  .search-classic:focus{ outline: none; border-color: var(--accent-gold); }
+  .hero-classic{
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+    border: 1px solid var(--border-medium);
+    position: relative; overflow: hidden;
+  }
+  .hero-classic::before{
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light), var(--accent-gold));
+  }
+  .article-card{ background: white; border: 1px solid var(--border-light); transition: all 0.3s ease; }
+  .article-card:hover{ border-color: var(--accent-gold); box-shadow: var(--shadow-medium); }
+  .category-badge{
+    display: inline-block; padding: 0.25rem 0.75rem;
+    background: var(--bg-secondary); border: 1px solid var(--border-light);
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  }
+  .footer-classic{ background: var(--text-primary); color: white; border-top: 3px solid var(--accent-gold); }
+  .text-gold{ color: var(--accent-gold); }
+  .text-muted{ color: var(--text-muted); }
+  .line-clamp-2{ display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-3{ display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mobile-menu{ background: var(--bg-primary); border: 1px solid var(--border-medium); }
+  @media (max-width: 768px){ h1{ font-size: 1.75rem; } h2{ font-size: 1.5rem; } }
+  </style>
 </head>
 
-<body class="bg-slate-950 text-slate-100">
-
-<header class="sticky top-0 z-50 glass">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
-    <a href="/" class="flex items-center gap-3 min-w-0">
-      <img src="/logo.jpg" alt="Hallaym News logo" class="w-9 h-9 rounded-2xl object-cover border border-white/10"/>
-      <div class="min-w-0">
-        <div class="font-extrabold text-base sm:text-lg leading-tight truncate">Hallaym News</div>
-        <div class="text-xs muted -mt-0.5 truncate">Tezkor xabarlar • Tahlillar • Dolzarb yangiliklar</div>
-      </div>
-    </a>
-
-<div class="hidden lg:block flex-1 max-w-xl">
-      <div class="flex items-center gap-2">
-        <i class="bi bi-search text-slate-400"></i>
-        <input id="q" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-2 text-sm outline-none"
-               placeholder="Yangiliklardan qidiring..." />
-        <button id="goSearch" class="px-4 py-2 rounded-2xl btnp text-sm whitespace-nowrap">Qidirish</button>
-      </div>
+<body>
+<div class="header-top-bar py-2">
+  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between text-xs">
+    <div class="flex items-center gap-4">
+      <span id="currentDate"></span>
+      <span class="hidden sm:inline">•</span>
+      <span class="hidden sm:inline">Toshkent, Oʻzbekiston</span>
     </div>
-
-    <div class="ml-auto flex items-center gap-2">
-      <button id="menuBtn" class="md:hidden px-3 py-2 rounded-xl btn" aria-label="Menu">
-        <i class="bi bi-list text-lg"></i>
-      </button>
+    <div class="flex items-center gap-3">
+      <a href="/rss.xml" class="hover:text-[var(--accent-gold-light)]"><i class="bi bi-rss"></i> RSS</a>
+      <a href="/sitemap.xml" class="hover:text-[var(--accent-gold-light)]"><i class="bi bi-diagram-3"></i> Sitemap</a>
     </div>
-
-    <nav class="hidden md:flex items-center gap-2 text-sm text-slate-200">
-      <a class="px-3 py-2 rounded-xl hover:bg-white/10 bg-white/10 border border-white/10" href="/"><i class="bi bi-house"></i> Bosh sahifa</a>
-        <a class="px-3 py-2 rounded-xl hover:bg-white/10" href="/articles.html"><i class="bi bi-grid-1x2"></i> Yangiliklar</a>
-        <a class="px-3 py-2 rounded-xl hover:bg-white/10" href="/rss.xml"><i class="bi bi-rss"></i> RSS</a>
-        <a class="px-3 py-2 rounded-xl hover:bg-white/10" href="/sitemap.xml"><i class="bi bi-diagram-3"></i> Sitemap</a>
-      <a id="meBtn" class="px-3 py-2 rounded-xl hover:bg-white/10" href="/profile.html"><i class="bi bi-person"></i> Profil</a>
-        <a id="adminBtn" class="px-3 py-2 rounded-xl hover:bg-white/10 hidden" href="/admin.html"><i class="bi bi-shield-lock"></i> Admin</a>
-        <a id="editorBtn" class="px-3 py-2 rounded-xl hover:bg-white/10 hidden" href="/editor.html"><i class="bi bi-pencil-square"></i> Editor</a>
-        
-    </nav>
   </div>
+</div>
 
-  <div class="max-w-7xl mx-auto px-4 pb-3 md:hidden">
-    <div id="mobileMenu" class="hidden nav-drawer rounded-2xl p-3">
-      <div class="grid gap-2 text-sm text-slate-100">
-        <a class="px-3 py-2 rounded-xl hover:bg-white/10 bg-white/10 border border-white/10" href="/"><i class="bi bi-house"></i> Bosh sahifa</a>
-        <a class="px-3 py-2 rounded-xl hover:bg-white/10" href="/articles.html"><i class="bi bi-grid-1x2"></i> Yangiliklar</a>
-        <a class="px-3 py-2 rounded-xl hover:bg-white/10" href="/rss.xml"><i class="bi bi-rss"></i> RSS</a>
-        <a class="px-3 py-2 rounded-xl hover:bg-white/10" href="/sitemap.xml"><i class="bi bi-diagram-3"></i> Sitemap</a>
-        <a id="meBtn" class="px-3 py-2 rounded-xl hover:bg-white/10" href="/profile.html"><i class="bi bi-person"></i> Profil</a>
-        <a id="adminBtn" class="px-3 py-2 rounded-xl hover:bg-white/10 hidden" href="/admin.html"><i class="bi bi-shield-lock"></i> Admin</a>
-        <a id="editorBtn" class="px-3 py-2 rounded-xl hover:bg-white/10 hidden" href="/editor.html"><i class="bi bi-pencil-square"></i> Editor</a>
-        
+<header class="sticky top-0 z-50 header-classic">
+  <div class="max-w-7xl mx-auto px-4 py-4">
+    <div class="flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 bg-[var(--text-primary)] flex items-center justify-center border-2 border-[var(--accent-gold)]">
+          <img src="/logo.jpg" alt="Hallaym News" class="w-10 h-10 object-cover"/>
+        </div>
+        <div>
+          <div class="classic-heading text-2xl md:text-3xl leading-none group-hover:text-[var(--accent-gold)]">Hallaym News</div>
+          <div class="text-xs text-muted mt-0.5">ISHONCHLI YANGILIKLAR MANBAI</div>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-1">
+        <a class="nav-link active" href="/"><i class="bi bi-house-door mr-1"></i> Bosh sahifa</a>
+        <a class="nav-link" href="/articles.html"><i class="bi bi-newspaper mr-1"></i> Yangiliklar</a>
+        <a class="nav-link" href="/about.html"><i class="bi bi-info-circle mr-1"></i> Biz haqimizda</a>
+        <a class="nav-link" href="/contact.html"><i class="bi bi-envelope mr-1"></i> Aloqa</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <div class="hidden md:flex items-center">
+          <input id="q" type="text" class="search-classic w-48 lg:w-64" placeholder="Qidirish..."/>
+          <button id="goSearch" class="ml-2 btn-gold"><i class="bi bi-search"></i></button>
+        </div>
+        <a id="meBtn" href="/profile.html" class="hidden md:flex items-center gap-2 px-3 py-2 hover:bg-[var(--bg-secondary)]">
+          <i class="bi bi-person-circle text-lg"></i>
+          <span class="text-sm font-medium">Profil</span>
+        </a>
+        <button id="menuBtn" class="lg:hidden p-2 hover:bg-[var(--bg-secondary)]">
+          <i class="bi bi-list text-xl"></i>
+        </button>
       </div>
-      <div class="mt-3">
-        <div class="flex items-center gap-2">
-          <i class="bi bi-search text-slate-400"></i>
-          <input id="q" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-2 text-sm outline-none"
-                 placeholder="Yangiliklardan qidiring..." />
-          <button id="goSearch" class="px-4 py-2 rounded-2xl btnp text-sm whitespace-nowrap">Qidirish</button>
+    </div>
+    <div id="mobileMenu" class="hidden mobile-menu mt-4 p-4 lg:hidden">
+      <div class="space-y-2">
+        <a class="block px-3 py-2 hover:bg-[var(--bg-secondary)]" href="/"><i class="bi bi-house-door mr-2"></i> Bosh sahifa</a>
+        <a class="block px-3 py-2 hover:bg-[var(--bg-secondary)]" href="/articles.html"><i class="bi bi-newspaper mr-2"></i> Yangiliklar</a>
+        <a class="block px-3 py-2 hover:bg-[var(--bg-secondary)]" href="/about.html"><i class="bi bi-info-circle mr-2"></i> Biz haqimizda</a>
+        <a class="block px-3 py-2 hover:bg-[var(--bg-secondary)]" href="/contact.html"><i class="bi bi-envelope mr-2"></i> Aloqa</a>
+        <a id="meBtnMobile" class="block px-3 py-2 hover:bg-[var(--bg-secondary)]" href="/profile.html"><i class="bi bi-person-circle mr-2"></i> Profil</a>
+        <a id="adminBtnMobile" class="hidden block px-3 py-2 hover:bg-[var(--bg-secondary)]" href="/admin.html"><i class="bi bi-shield-lock mr-2"></i> Admin</a>
+        <a id="editorBtnMobile" class="hidden block px-3 py-2 hover:bg-[var(--bg-secondary)]" href="/editor.html"><i class="bi bi-pencil-square mr-2"></i> Editor</a>
+      </div>
+      <div class="mt-4 pt-4 border-t">
+        <div class="flex items-center">
+          <input id="qMobile" type="text" class="search-classic flex-1" placeholder="Qidirish..."/>
+          <button id="goSearchMobile" class="ml-2 btn-gold"><i class="bi bi-search"></i></button>
         </div>
       </div>
     </div>
@@ -127,215 +183,243 @@
 </header>
 
 <script>
-  (function(){
-    const btn = document.getElementById("menuBtn");
-    const menu = document.getElementById("mobileMenu");
-    if(!btn || !menu) return;
-    btn.addEventListener("click", () => menu.classList.toggle("hidden"));
-  })();
+(function(){
+  const btn = document.getElementById("menuBtn");
+  const menu = document.getElementById("mobileMenu");
+  if(btn && menu) btn.addEventListener("click", () => menu.classList.toggle("hidden"));
+})();
+document.getElementById("currentDate").textContent = new Date().toLocaleDateString('uz-UZ', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
 </script>
 
 <main class="max-w-7xl mx-auto px-4 py-8">
-
-  <!-- HERO -->
-  <section class="card rounded-3xl p-6 md:p-8 overflow-hidden relative">
-    <div class="absolute inset-0 opacity-30 pointer-events-none"
-         style="background: radial-gradient(800px 400px at 20% 10%, rgba(56,189,248,.35), transparent 60%),
-                radial-gradient(800px 400px at 80% 60%, rgba(244,63,94,.20), transparent 60%);"></div>
-
-    <div class="relative flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+  <!-- HERO Section -->
+  <section class="hero-classic rounded-sm p-6 md:p-10 mb-8">
+    <div class="flex flex-col md:flex-row gap-8 items-start md:items-center justify-between">
       <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 chip rounded-full px-3 py-1 text-xs text-slate-300">
-          <i class="bi bi-lightning-charge-fill text-emerald-300"></i> Tezkor yangilanishlar • Qulay o‘qish
-        </div>
-        <h1 class="mt-4 text-3xl md:text-5xl font-black leading-tight">
-          Tezkor, qulay va ishonchli yangiliklar manbai.
-        </h1>
-        <p class="mt-3 muted">
-          Eng so‘nggi xabarlar, ko‘p o‘qilganlar, yoqqanlar va muhokama qilinganlar — hammasi bir joyda.
-        </p>
-
-        <div class="mt-6 flex flex-wrap gap-2">
-          <a class="px-5 py-3 rounded-2xl btnp text-sm" href="/articles.html"><i class="bi bi-grid-1x2"></i> Barchasini ko‘rish</a>
-          <a class="px-5 py-3 rounded-2xl btn text-sm" href="/rss.xml"><i class="bi bi-rss"></i> RSS</a>
-          <a class="px-5 py-3 rounded-2xl btn text-sm" href="/sitemap.xml"><i class="bi bi-diagram-3"></i> Sitemap</a>
+        <span class="category-badge text-gold"><i class="bi bi-lightning-fill mr-1"></i> Tezkor yangilanishlar</span>
+        <h1 class="mt-4 text-3xl md:text-5xl leading-tight">Tezkor, ishonchli va professional yangiliklar manbai.</h1>
+        <p class="mt-4 text-muted text-lg">Eng so'nggi xabarlar, tahlillar va dolzarb ma'lumotlar — hammasi bir joyda.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn-gold" href="/articles.html"><i class="bi bi-grid-1x2 mr-2"></i>Barcha yangiliklar</a>
+          <a class="btn-classic" href="/about.html"><i class="bi bi-info-circle mr-2"></i>Biz haqimizda</a>
         </div>
       </div>
-
-      <div class="w-full md:w-[420px] card2 rounded-3xl p-5">
-        <div class="flex items-center justify-between">
-          <div class="font-extrabold">Trend xabarlar</div>
-          <div class="text-xs text-slate-400">Ko‘p o‘qilgan</div>
+      <div class="w-full md:w-[400px] card-classic rounded-sm p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-lg">Trend xabarlar</h3>
+          <span class="text-xs text-muted">Ko'p o'qilgan</span>
         </div>
-        <div id="trending" class="mt-4 space-y-3">
-          <div class="text-sm muted">Loading...</div>
+        <div id="trending" class="space-y-3">
+          <div class="text-sm text-muted">Yuklanmoqda...</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTIONS -->
-  <div class="mt-8 grid lg:grid-cols-2 gap-6">
-    <section class="card rounded-3xl p-6">
-      <div class="flex items-center justify-between gap-3">
-        <h2 class="text-xl font-extrabold">So‘nggi xabarlar</h2>
-        <a class="text-sm text-emerald-200 hover:underline" href="/articles.html?sort=latest">Barchasi</a>
+  <!-- Article Sections -->
+  <div class="grid lg:grid-cols-2 gap-6">
+    <section class="card-classic rounded-sm p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold">So'nggi xabarlar</h2>
+        <a class="text-sm text-gold hover:underline" href="/articles.html?sort=latest">Barchasi →</a>
       </div>
-      <div id="latest" class="mt-4 grid md:grid-cols-2 gap-4"></div>
+      <div id="latest" class="grid md:grid-cols-2 gap-4"></div>
     </section>
 
-    <section class="card rounded-3xl p-6">
-      <div class="flex items-center justify-between gap-3">
-        <h2 class="text-xl font-extrabold">Ko‘p yoqqan</h2>
-        <a class="text-sm text-emerald-200 hover:underline" href="/articles.html?sort=likes">Barchasi</a>
+    <section class="card-classic rounded-sm p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold">Ko'p yoqqan</h2>
+        <a class="text-sm text-gold hover:underline" href="/articles.html?sort=likes">Barchasi →</a>
       </div>
-      <div id="topLiked" class="mt-4 grid md:grid-cols-2 gap-4"></div>
+      <div id="topLiked" class="grid md:grid-cols-2 gap-4"></div>
     </section>
 
-    <section class="card rounded-3xl p-6">
-      <div class="flex items-center justify-between gap-3">
-        <h2 class="text-xl font-extrabold">Ko‘p o‘qilgan</h2>
-        <a class="text-sm text-emerald-200 hover:underline" href="/articles.html?sort=views">Barchasi</a>
+    <section class="card-classic rounded-sm p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold">Ko'p o'qilgan</h2>
+        <a class="text-sm text-gold hover:underline" href="/articles.html?sort=views">Barchasi →</a>
       </div>
-      <div id="topViewed" class="mt-4 grid md:grid-cols-2 gap-4"></div>
+      <div id="topViewed" class="grid md:grid-cols-2 gap-4"></div>
     </section>
 
-    <section class="card rounded-3xl p-6">
-      <div class="flex items-center justify-between gap-3">
-        <h2 class="text-xl font-extrabold">Ko‘p muhokama</h2>
-        <a class="text-sm text-emerald-200 hover:underline" href="/articles.html?sort=comments">Barchasi</a>
+    <section class="card-classic rounded-sm p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold">Ko'p muhokama</h2>
+        <a class="text-sm text-gold hover:underline" href="/articles.html?sort=comments">Barchasi →</a>
       </div>
-      <div id="topCommented" class="mt-4 grid md:grid-cols-2 gap-4"></div>
+      <div id="topCommented" class="grid md:grid-cols-2 gap-4"></div>
     </section>
   </div>
-
 </main>
 
-<footer class="border-t border-white/10 py-10">
-  <div class="max-w-7xl mx-auto px-4 text-sm muted flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-    <div>© <span id="y"></span> Hallaym News</div>
-    <div class="flex flex-wrap items-center gap-4">
-      <a class="hover:underline" href="/about.html">Biz haqimizda</a>
-      <a class="hover:underline" href="/contact.html">Aloqa</a>
-      <a class="hover:underline" href="/privacy.html">Maxfiylik</a>
-      <a class="hover:underline" href="/terms.html">Shartlar</a>
-      <a class="hover:underline" href="/rss.xml">RSS</a>
+<footer class="footer-classic mt-12 py-10">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+        <h4 class="classic-heading text-lg mb-4">Hallaym News</h4>
+        <p class="text-sm text-gray-400">Ishonchli yangiliklar manbai. O'zbekiston va dunyodagi eng muhim voqealar.</p>
+      </div>
+      <div>
+        <h5 class="font-bold mb-4 text-sm uppercase tracking-wide">Bo'limlar</h5>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="/" class="hover:text-gold">Bosh sahifa</a></li>
+          <li><a href="/articles.html" class="hover:text-gold">Yangiliklar</a></li>
+          <li><a href="/about.html" class="hover:text-gold">Biz haqimizda</a></li>
+          <li><a href="/contact.html" class="hover:text-gold">Aloqa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-bold mb-4 text-sm uppercase tracking-wide">Hujjatlar</h5>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="/privacy.html" class="hover:text-gold">Maxfiylik</a></li>
+          <li><a href="/terms.html" class="hover:text-gold">Foydalanish shartlari</a></li>
+          <li><a href="/editorial-policy.html" class="hover:text-gold">Tahririyat siyosati</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-bold mb-4 text-sm uppercase tracking-wide">Bog'lanish</h5>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><i class="bi bi-envelope mr-2"></i>info@hallaym.uz</li>
+          <li><i class="bi bi-telephone mr-2"></i>+998 71 000 00 00</li>
+          <li class="flex gap-3 mt-3">
+            <a href="#" class="text-gray-400 hover:text-gold"><i class="bi bi-telegram text-lg"></i></a>
+            <a href="#" class="text-gray-400 hover:text-gold"><i class="bi bi-instagram text-lg"></i></a>
+            <a href="#" class="text-gray-400 hover:text-gold"><i class="bi bi-facebook text-lg"></i></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6 text-sm text-gray-400 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>© <span id="year"></span> Hallaym News. Barcha huquqlar himoyalangan.</div>
+      <div class="flex gap-4">
+        <a href="/rss.xml" class="hover:text-gold"><i class="bi bi-rss"></i> RSS</a>
+        <a href="/sitemap.xml" class="hover:text-gold"><i class="bi bi-diagram-3"></i> Sitemap</a>
+      </div>
     </div>
   </div>
 </footer>
 
 <script>
-  document.getElementById("y").textContent = new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  function fmt(n){ return new Intl.NumberFormat().format(n||0); }
-  function esc(s){ return String(s||"").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])); }
+function fmt(n){ return new Intl.NumberFormat().format(n||0); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])); }
 
-  async function api(url, opts){
-    const r = await fetch(url, Object.assign({ credentials:"include" }, opts || {}));
-    const j = await r.json().catch(()=> ({}));
-    if(!r.ok) throw new Error(j.error || "Request failed");
-    return j;
-  }
+async function api(url, opts){
+  const r = await fetch(url, Object.assign({ credentials:"include" }, opts || {}));
+  const j = await r.json().catch(()=> ({}));
+  if(!r.ok) throw new Error(j.error || "Request failed");
+  return j;
+}
 
-  function articleCard(a){
-    const cover = a.coverUrl ? `<img class="w-full h-36 object-cover rounded-2xl border border-white/10" src="${a.coverUrl}" alt="cover">` : "";
-    const authorHtml = a.authorUsername
-      ? `<a class="text-emerald-200 hover:underline" href="/profile.html?u=${encodeURIComponent(a.authorUsername)}">${esc(a.authorName || a.authorUsername)}</a>`
-      : `<span>${esc(a.authorName || "Author")}</span>`;
-
-    return `
-      <div class="card2 rounded-3xl p-4 hover:shadow-[0_0_0_1px_rgba(56,189,248,.25)] transition">
-        <div class="text-xs text-slate-400 flex flex-wrap gap-2 items-center">
-          <span class="px-2 py-1 rounded bg-white/5 border border-white/10">${esc(a.category || "General")}</span>
-          ${a.subcategory ? `<span class="px-2 py-1 rounded bg-white/5 border border-white/10">${esc(a.subcategory)}</span>` : ""}
-          <span class="ml-auto">${a.publishedAt ? new Date(a.publishedAt).toLocaleDateString() : ""}</span>
-        </div>
-
-        <h3 class="mt-3 font-extrabold leading-snug line2">${esc(a.title || "")}</h3>
-
-        <div class="mt-2 text-sm text-slate-300">
-          <span class="text-slate-400">By</span> ${authorHtml}
-        </div>
-
-        <p class="mt-2 text-sm muted line3">${esc(a.excerpt || "")}</p>
-
-        <div class="mt-3">${cover}</div>
-
-        <div class="mt-3 text-xs text-slate-400 flex items-center gap-4">
-          <span><i class="bi bi-eye"></i> ${fmt(a.views)}</span>
-          <span><i class="bi bi-heart"></i> ${fmt(a.likes)}</span>
-          <span><i class="bi bi-chat-dots"></i> ${fmt(a.commentsCount)}</span>
-        </div>
-
-        <div class="mt-4 flex flex-wrap gap-2">
-          <a class="px-4 py-2 rounded-xl btnp text-sm" href="/article.html?slug=${encodeURIComponent(a.slug)}">Open</a>
-          <a class="px-4 py-2 rounded-xl btn text-sm" href="/a/${encodeURIComponent(a.slug)}" target="_blank" rel="noopener">SEO</a>
-        </div>
+function articleCard(a){
+  const cover = a.coverUrl ? `<img class="w-full aspect-video object-cover mb-3" src="${a.coverUrl}" alt="cover">` : "";
+  const authorHtml = a.authorUsername ? `<a class="text-gold hover:underline" href="/profile.html?u=${encodeURIComponent(a.authorUsername)}">${esc(a.authorName || a.authorUsername)}</a>` : `<span>${esc(a.authorName || "Muallif")}</span>`;
+  return `
+    <div class="article-card rounded-sm p-4">
+      ${cover}
+      <div class="flex items-center gap-2 text-xs text-muted mb-2">
+        <span class="category-badge">${esc(a.category || "General")}</span>
+        <span class="ml-auto">${a.publishedAt ? new Date(a.publishedAt).toLocaleDateString('uz-UZ') : ""}</span>
       </div>
-    `;
-  }
+      <h3 class="font-bold leading-snug line-clamp-2"><a href="/article.html?slug=${encodeURIComponent(a.slug)}" class="hover:text-gold">${esc(a.title || "")}</a></h3>
+      <p class="mt-2 text-sm text-muted line-clamp-2">${esc(a.excerpt || "")}</p>
+      <div class="mt-3 text-xs text-muted flex items-center gap-3">
+        <span><i class="bi bi-eye"></i> ${fmt(a.views)}</span>
+        <span><i class="bi bi-heart"></i> ${fmt(a.likes)}</span>
+        <span><i class="bi bi-chat-dots"></i> ${fmt(a.commentsCount)}</span>
+      </div>
+      <div class="mt-3">
+        <a class="btn-classic text-xs" href="/article.html?slug=${encodeURIComponent(a.slug)}">O'qish</a>
+      </div>
+    </div>
+  `;
+}
 
-  function trendingRow(a){
-    const author = a.authorUsername
-      ? `<a class="text-emerald-200 hover:underline" href="/profile.html?u=${encodeURIComponent(a.authorUsername)}">${esc(a.authorName || a.authorUsername)}</a>`
-      : `<span>${esc(a.authorName || "Author")}</span>`;
-    return `
-      <a class="block rounded-2xl p-3 hover:bg-white/5 border border-white/10" href="/article.html?slug=${encodeURIComponent(a.slug)}">
-        <div class="text-sm font-bold line2">${esc(a.title || "")}</div>
-        <div class="mt-1 text-xs text-slate-400 flex items-center justify-between gap-2">
-          <span>By ${author}</span>
-          <span><i class="bi bi-eye"></i> ${fmt(a.views)}</span>
-        </div>
-      </a>
-    `;
-  }
+function trendingRow(a){
+  const author = a.authorUsername ? `<a class="text-gold hover:underline" href="/profile.html?u=${encodeURIComponent(a.authorUsername)}">${esc(a.authorName || a.authorUsername)}</a>` : `<span>${esc(a.authorName || "Muallif")}</span>`;
+  return `
+    <a class="block p-3 hover:bg-[var(--bg-secondary)] border-b last:border-0" href="/article.html?slug=${encodeURIComponent(a.slug)}">
+      <div class="text-sm font-medium line-clamp-2">${esc(a.title || "")}</div>
+      <div class="mt-1 text-xs text-muted flex items-center justify-between">
+        <span>${author}</span>
+        <span><i class="bi bi-eye"></i> ${fmt(a.views)}</span>
+      </div>
+    </a>
+  `;
+}
 
-  async function loadSection(elId, sort, limit){
-    const el = document.getElementById(elId);
-    el.innerHTML = `<div class="text-sm muted">Loading...</div>`;
+async function loadSection(elId, sort, limit){
+  const el = document.getElementById(elId);
+  el.innerHTML = `<div class="text-sm text-muted">Yuklanmoqda...</div>`;
+  try{
     const data = await api(`/api/articles?sort=${encodeURIComponent(sort)}&page=1&limit=${limit}`);
     const items = data.items || [];
-    el.innerHTML = items.map(articleCard).join("") || `<div class="text-sm muted">No data.</div>`;
+    el.innerHTML = items.map(articleCard).join("") || `<div class="text-sm text-muted">Ma'lumot yo'q.</div>`;
+  }catch(e){
+    el.innerHTML = `<div class="text-sm text-muted">Xatolik yuz berdi.</div>`;
   }
+}
 
-  async function loadTrending(){
-    const box = document.getElementById("trending");
+async function loadTrending(){
+  const box = document.getElementById("trending");
+  try{
     const data = await api(`/api/articles?sort=views&page=1&limit=6`);
     const items = data.items || [];
-    box.innerHTML = items.map(trendingRow).join("") || `<div class="text-sm muted">No data.</div>`;
+    box.innerHTML = items.map(trendingRow).join("") || `<div class="text-sm text-muted">Ma'lumot yo'q.</div>`;
+  }catch(e){
+    box.innerHTML = `<div class="text-sm text-muted">Xatolik.</div>`;
   }
+}
 
-  document.getElementById("goSearch").addEventListener("click", () => {
-    const q = document.getElementById("q").value.trim();
-    const p = new URLSearchParams();
-    p.set("sort","latest");
-    if(q) p.set("q", q);
-    location.href = "/articles.html?" + p.toString();
-  });
+document.getElementById("goSearch").addEventListener("click", () => {
+  const q = document.getElementById("q").value.trim();
+  const p = new URLSearchParams();
+  p.set("sort","latest");
+  if(q) p.set("q", q);
+  location.href = "/articles.html?" + p.toString();
+});
+document.getElementById("q").addEventListener("keydown", (e) => {
+  if(e.key === "Enter") document.getElementById("goSearch").click();
+});
 
-  document.getElementById("q").addEventListener("keydown", (e) => {
-    if(e.key === "Enter") document.getElementById("goSearch").click();
-  });
+// Mobile search
+document.getElementById("goSearchMobile").addEventListener("click", () => {
+  const q = document.getElementById("qMobile").value.trim();
+  const p = new URLSearchParams();
+  p.set("sort","latest");
+  if(q) p.set("q", q);
+  location.href = "/articles.html?" + p.toString();
+});
+document.getElementById("qMobile").addEventListener("keydown", (e) => {
+  if(e.key === "Enter") document.getElementById("goSearchMobile").click();
+});
 
-  async function initAuthButtons(){
-    try{
-      const me = await api("/api/auth/me");
-      const user = me.user;
-      if(user && (user.role === "admin")) document.getElementById("adminBtn").classList.remove("hidden");
-      if(user && (user.role === "admin" || user.role === "editor" || user.role === "author")) document.getElementById("editorBtn").classList.remove("hidden");
-      // My profile should open own profile edit section (profile.html without u param)
-      document.getElementById("meBtn").href = "/profile.html";
-    }catch{}
-  }
+async function initAuthButtons(){
+  try{
+    const me = await api("/api/auth/me");
+    const user = me.user;
+    if(user){
+      document.getElementById("meBtn").classList.remove("hidden");
+      document.getElementById("meBtnMobile").classList.remove("hidden");
+      if(user.role === "admin"){
+        document.getElementById("adminBtnMobile").classList.remove("hidden");
+      }
+      if(user.role === "admin" || user.role === "editor" || user.role === "author"){
+        document.getElementById("editorBtnMobile").classList.remove("hidden");
+      }
+    }
+  }catch(e){}
+}
 
-  Promise.all([
-    initAuthButtons(),
-    loadTrending(),
-    loadSection("latest","latest",6),
-    loadSection("topLiked","likes",6),
-    loadSection("topViewed","views",6),
-    loadSection("topCommented","comments",6),
-  ]).catch(()=>{});
+Promise.all([
+  initAuthButtons(),
+  loadTrending(),
+  loadSection("latest","latest",4),
+  loadSection("topLiked","likes",4),
+  loadSection("topViewed","views",4),
+  loadSection("topCommented","comments",4),
+]).catch(()=>{});
 </script>
 </body>
 </html>
